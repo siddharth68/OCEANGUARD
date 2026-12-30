@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tidetrace"
-version = "1.0.0"
-description = "Offline SAR oil slick detection, drift hindcast and forecast, and AIS vessel attribution. SIH26143, NTRO, Space Technology."
+name = "ocean-guard"
+version = "1.5.0"
+description = "Offline SAR oil-spill detection, drift hindcast/forecast, and AIS-based vessel investigation platform."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
