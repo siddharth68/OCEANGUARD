@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Guard — Marine Oil-Spill Intelligence</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 5 6.8v8.4c0 6.8 4.7 12.1 11 14.3 6.3-2.2 11-7.5 11-14.3V6.8L16 2.5Z' fill='%23162a3e' stroke='%236abcc5' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M16 8.2v6.6M11.6 13.4a4.4 4.4 0 0 1 8.8 0' fill='none' stroke='%23edf4f6' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M8.5 18.8c2.2-1.8 4.6-1.8 7.5 0s5.3 1.8 7.5 0' fill='none' stroke='%237ec4cc' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M10.4 23c1.8-1.3 3.7-1.3 5.6 0s3.8 1.3 5.6 0' fill='none' stroke='%237ec4cc' stroke-opacity='.58' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/style.css?v=__V__">
+</head>
+<body>
+<div id="app" class="shell">
+
+  <!-- ================================================== Primary Sidebar -->
+  <aside class="sidebar" aria-label="Primary navigation">
+    <div class="brand-area">
+      <a class="brand" href="#view=overview" aria-label="Ocean Guard overview">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path class="bm-shield" d="M16 2.5L5 6.8v8.4c0 6.8 4.7 12.1 11 14.3 6.3-2.2 11-7.5 11-14.3V6.8L16 2.5Z"/>
+          <path class="bm-inner" d="M16 4.9L7.4 8.3v6.8c0 5.5 3.6 9.8 8.6 11.7 5-1.9 8.6-6.2 8.6-11.7V8.3L16 4.9Z"/>
+          <path class="bm-beacon" d="M11.4 13.6a4.6 4.6 0 0 1 9.2 0"/>
+          <circle cx="16" cy="11.2" r="1.4" class="bm-core"/>
+          <path class="bm-wave" d="M8.4 18.6c2.3-1.8 4.8-1.8 7.6 0s5.3 1.8 7.6 0"/>
+          <path class="bm-wave dim" d="M10.3 22.8c1.9-1.4 3.8-1.4 5.7 0s3.8 1.4 5.7 0"/>
+        </svg>
+        <div class="brand-copy">
+          <span class="brand-name">Ocean Guard</span>
+          <span class="brand-sub">Environmental Monitoring</span>
+        </div>
+      </a>
+      <button id="nav-toggle" class="mobile-nav-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 5h13M2.5 9h13M2.5 13h13"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidenav" id="sidenav" role="tablist" aria-label="Platform sections">
+      <button class="nav-item" role="tab" type="button" aria-selected="true" data-view="overview">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.2" y="2.2" width="5.8" height="5.8" rx="1"/><rect x="10" y="2.2" width="5.8" height="5.8" rx="1"/><rect x="2.2" y="10" width="5.8" height="5.8" rx="1"/><rect x="10" y="10" width="5.8" height="5.8" rx="1"/></svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-item" role="tab" type="button" aria-selected="false" data-view="satellite">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 13.5l4-4 3 3 4-5 2 2"/><rect x="2" y="3" width="14" height="12" rx="1.5"/></svg>
+        <span>Satellite Analysis</span>
+      </button>
+      <button class="nav-item" role="tab" type="button" aria-selected="false" data-view="movement">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 12c2.8-5.2 5.7-5.2 8.5 0"/><path d="M11 12c1.2-2.2 2.7-3.4 4.5-3.8" stroke-dasharray="2 2"/><circle cx="7" cy="8.2" r="1.8"/><path d="M13.5 6.8l2.2 1.2-1.8 1.6"/></svg>
+        <span>Spill Movement</span>
+      </button>
+      <button class="nav-item" role="tab" type="button" aria-selected="false" data-view="vessels">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 12.2l6-2 6 2-1.6 3H4.6L3 12.2Z"/><path d="M6 11V6.8h6V11"/><path d="M9 3v3.8"/></svg>
+        <span>Vessel Investigation</span>
+      </button>
+      <button class="nav-item" role="tab" type="button" aria-selected="false" data-view="reports">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.5h6l3 3v10h-9v-13Z"/><path d="M10.5 2.5v3h3"/><path d="M6.8 9h4.4M6.8 11.8h4.4"/></svg>
+        <span>Reports</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button id="open-system" class="sys-trigger" type="button" aria-haspopup="dialog" aria-controls="system-drawer">
+        <span class="sys-label">
+          <strong>Method &amp; Data</strong>
+        </span>
+      </button>
+      <div class="sidebar-meta">
+        <span id="clock">UTC --:--:--</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== Main Area -->
+  <div class="main-shell">
+
+    <!-- Top Context Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="page-title">Overview</h1>
+        <span class="status-pill" id="inc-status">Idle</span>
+        <span class="run-origin-note" id="run-origin-note"></span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="scene-picker">
+          <label for="scene" class="scene-picker-lbl">Scene</label>
+          <select id="scene" aria-label="Select monitoring scene"></select>
+        </div>
+
+        <button id="params-toggle" class="btn-secondary" type="button" aria-expanded="false" aria-controls="params-popover">
+          Parameters
+        </button>
+
+        <button id="run" class="btn-primary" type="button">Run analysis</button>
+      </div>
+    </header>
+
+    <!-- Collapsible Run Parameters Popover -->
+    <div id="params-popover" class="params-bar" hidden>
+      <div class="params-grid">
+        <label class="param-field">
+          <span>Hindcast (h)</span>
+          <input type="number" id="hind" value="48" min="6" max="96" step="1">
+        </label>
+        <label class="param-field">
+          <span>Forecast (h)</span>
+          <input type="number" id="fore" value="36" min="6" max="96" step="1">
+        </label>
+        <label class="param-field">
+          <span>Search radius (km)</span>
+          <input type="number" id="radius" value="10" min="1" max="60" step="1">
+        </label>
+        <label class="param-field">
+          <span>Time window (h)</span>
+          <input type="number" id="window" value="3" min="0.5" max="24" step="0.5">
+        </label>
+      </div>
+      <div class="params-extra">
+        <label class="probe-check">
+          <input type="checkbox" id="probe">
+          <span>Probe mode: click map to run drift &amp; AIS at any point (skips detection)</span>
+        </label>
+        <label class="upload-btn" title="Upload a georeferenced Sentinel-1 Sigma0 GeoTIFF">
+          <input type="file" id="upload-tif" accept=".tif,.tiff" hidden>
+          <span>Upload GeoTIFF</span>
+        </label>
+        <button id="params-close" class="btn-text" type="button">Done</button>
+      </div>
+    </div>
+
+    <!-- Global Notices (warnings / errors from backend) -->
+    <div id="notices" class="notices-bar" aria-live="polite"></div>
+
+    <!-- Active Content Scroll Region -->
+    <main class="workspace" id="workspace">
+
+      <!-- Shared Live Map Stage (reparented into active view slot) -->
+      <div id="map-pool" hidden>
+        <div id="map-stage" class="map-stage">
+          <div id="mapwrap" class="mapwrap">
+            <div id="map"></div>
+
+            <details class="map-layers-box" id="legend">
+              <summary>Layers</summary>
+              <div class="layers-list" id="layers"></div>
+            </details>
+
+            <div class="map-coords" id="readout">lat --.----&nbsp;&nbsp;lon ---.----</div>
+            <div class="map-inline-legend" id="map-inline-legend"></div>
+
+            <div id="busy" class="busy-overlay" aria-live="assertive">
+              <div class="busy-card">
+                <div class="busy-spinner" aria-hidden="true"></div>
+                <div>
+                  <div class="busy-title">Running analysis pipeline</div>
+                  <div class="busy-sub" id="busytext">Starting</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="timebar" class="timebar">
+            <button id="play" class="tb-btn" type="button" aria-label="Play trajectory timeline">Play</button>
+            <button id="toEnd" class="tb-btn" type="button">Radar pass</button>
+            <span class="tb-time" id="tlabel">-</span>
+            <input type="range" id="slider" min="0" max="100" value="0" aria-label="Trajectory time scrubber">
+            <span class="tb-key">
+              <i class="sw hind"></i><span>Hindcast</span>
+              <i class="sw fore"></i><span>Forecast</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================== 1. OVERVIEW -->
+      <section class="page-view" data-view="overview">
+        <div class="case-band">
+          <div class="cb-item cb-wide">
+            <span class="cb-lbl">Monitoring area</span>
+            <span class="cb-val" id="ov-scene-title">Loading scenes…</span>
+            <span class="cb-sub" id="inc-coords">-</span>
+          </div>
+          <div class="cb-item">
+            <span class="cb-lbl">Observation date</span>
+            <span class="cb-val mono" id="ov-date">-</span>
+            <span class="cb-sub" id="ov-sensor">Sentinel-1 SAR</span>
+          </div>
+          <div class="cb-item">
+            <span class="cb-lbl">Detection status</span>
+            <span class="cb-val" id="ov-det-status">-</span>
+            <span class="cb-sub" id="ov-det-sub">Select a scene</span>
+          </div>
+          <div class="cb-item">
+            <span class="cb-lbl">Estimated area</span>
+            <span class="cb-val mono" id="qs-area">-</span>
+            <span class="cb-sub"><span id="qs-polys">-</span> polygons</span>
+          </div>
+          <div class="cb-item">
+            <span class="cb-lbl">Environment</span>
+            <span class="cb-val mono" id="ov-env-main">-</span>
+            <span class="cb-sub" id="ov-env-sub">Metocean cube</span>
+          </div>
+          <div class="cb-item">
+            <span class="cb-lbl">Relevant vessels</span>
+            <span class="cb-val mono" id="qs-vessels">-</span>
+            <span class="cb-sub" id="ov-ais-sub">-</span>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="panel map-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Geographic overview</h2>
+                <p class="panel-sub" id="inc-meta">Select a scene to view its coverage and analysis results.</p>
+              </div>
+              <div class="panel-head-actions">
+                <span class="case-ref mono" id="inc-title">No run yet</span>
+                <button class="btn-link" type="button" data-jump="movement">Inspect drift</button>
+              </div>
+            </div>
+            <div id="slot-overview-map" class="map-slot overview-map-slot"></div>
+          </div>
+
+          <div class="overview-side">
+            <section class="panel" id="verdict-card">
+              <div class="panel-head">
+                <h2 class="panel-title">Analysis summary</h2>
+                <span class="panel-meta mono" id="verdict-time"></span>
+              </div>
+              <div class="panel-body" id="verdict">
+                <p class="hint">No run yet.</p>
+              </div>
+              <div class="panel-foot-links">
+                <button class="btn-link" type="button" data-jump="satellite">Compare SAR imagery</button>
+                <button class="btn-link" type="button" data-jump="vessels">Review AIS vessels</button>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Evidence overview</h2>
+                <span class="panel-meta" id="ov-age-wrap">Drift age: <strong class="mono" id="qs-age">-</strong> h</span>
+              </div>
+              <div class="panel-body">
+                <div id="evidence" class="kv-list"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Recent investigations</h2>
+              <p class="panel-sub">Saved analysis runs stored locally in this workspace.</p>
+            </div>
+            <button class="btn-link" type="button" data-jump="reports">All reports</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="ov-jobs-table">
+              <thead>
+                <tr>
+                  <th>Scene</th>
+                  <th>Job reference</th>
+                  <th>Created (UTC)</th>
+                  <th>Detector</th>
+                  <th class="num">Polygons</th>
+                  <th class="num">Vessels</th>
+                  <th>Status</th>
+                  <th class="act">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ov-jobs-body">
+                <tr><td colspan="8" class="td-empty">Loading saved runs…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================================ 2. SATELLITE ANALYSIS -->
+      <section class="page-view" data-view="satellite" hidden>
+        <div class="panel sat-viewer-panel">
+          <div class="panel-head sat-head">
+            <div>
+              <h2 class="panel-title" id="sat-scene-name">Sentinel-1 SAR imagery</h2>
+              <p class="panel-sub" id="sat-meta">Select a scene with an analysis run to compare the original radar image and detection mask.</p>
+            </div>
+            <div class="sat-controls">
+              <div class="segmented" role="tablist" aria-label="Image comparison mode">
+                <button type="button" class="seg-btn active" data-satmode="split" aria-selected="true">Split compare</button>
+                <button type="button" class="seg-btn" data-satmode="side" aria-selected="false">Side by side</button>
+                <button type="button" class="seg-btn" data-satmode="map" aria-selected="false">Map overlay</button>
+              </div>
+              <label class="opacity-control" id="sat-opacity-wrap">
+                <span>Mask opacity</span>
+                <input type="range" id="sat-opacity" min="0" max="100" value="80">
+              </label>
+              <label class="optical-check" id="sat-optical-wrap">
+                <input type="checkbox" id="sat-optical-toggle">
+                <span>Optical (S2)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Split Compare Mode -->
+          <div id="sat-mode-split" class="sat-compare-area">
+            <div id="sat-empty-msg" class="sat-empty">
+              <p>No satellite detection overlay is loaded for this scene yet.</p>
+              <button class="btn-primary" type="button" id="sat-run-btn">Run analysis</button>
+            </div>
+            <div id="sat-split-frame" class="split-frame" hidden>
+              <img id="sat-img-base" class="split-img base" alt="Original Sentinel-1 SAR backscatter image">
+              <div id="sat-overlay-clip" class="split-clip">
+                <img id="sat-img-mask-base" class="split-img base" alt="">
+                <img id="sat-img-mask" class="split-img mask-layer" alt="Detected oil-spill segmentation overlay">
+              </div>
+              <div id="sat-divider" class="split-divider" role="slider" tabindex="0" aria-label="Drag to compare original SAR image and oil-spill detection mask" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                <span class="split-handle" aria-hidden="true">⇄</span>
+              </div>
+              <span class="img-caption left">Original Sentinel-1 SAR</span>
+              <span class="img-caption right">Detected Oil-Spill Mask</span>
+            </div>
+            <div id="sat-optical-banner" class="inline-note" hidden></div>
+          </div>
+
+          <!-- Side by Side Mode -->
+          <div id="sat-mode-side" class="sat-side-grid" hidden>
+            <figure class="sat-figure">
+              <div class="sat-fig-frame">
+                <img id="sat-side-orig" alt="Original Sentinel-1 SAR image">
+              </div>
+              <figcaption>
+                <strong>Original Sentinel-1 SAR image</strong>
+                <span>Calibrated Sigma0 backscatter (dark regions can indicate oil films, low wind, or natural look-alikes).</span>
+              </figcaption>
+            </figure>
+            <figure class="sat-figure">
+              <div class="sat-fig-frame">
+                <img id="sat-side-mask-base" alt="">
+                <img id="sat-side-mask" class="mask-layer" alt="Detected oil-spill segmentation output">
+              </div>
+              <figcaption>
+                <strong>Oil-spill segmentation output</strong>
+                <span>Pixels classified as candidate mineral oil by the detector, overlaid on the original radar scene.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Map Overlay Mode -->
+          <div id="sat-mode-map" class="sat-map-area" hidden>
+            <div id="slot-sat-map" class="map-slot sat-map-slot"></div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Detection metadata</h2>
+              <span class="panel-meta" id="det-method"></span>
+            </div>
+            <div class="panel-body" id="detection">
+              <p class="hint">No run yet. Pick a scene and run the analysis.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Detected slick polygons</h2>
+              <span class="panel-meta" id="sat-poly-count"></span>
+            </div>
+            <div class="table-wrap sat-poly-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th class="num">Area (km²)</th>
+                    <th class="num">Length (km)</th>
+                    <th class="num">Contrast (dB)</th>
+                    <th class="num">Confidence</th>
+                  </tr>
+                </thead>
+                <tbody id="sat-poly-body">
+                  <tr><td colspan="5" class="td-empty">No polygons loaded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================================================ 3. SPILL MOVEMENT -->
+      <section class="page-view" data-view="movement" hidden>
+        <div class="movement-grid">
+          <div class="panel map-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Estimated spill trajectory</h2>
+                <p class="panel-sub">Distinguishes historical backtracking (hindcast) from model-generated forward drift (forecast).</p>
+              </div>
+              <div class="traj-legend" aria-label="Trajectory legend">
+                <span class="tl-item"><i class="tl-sw origin"></i>Estimated origin zone</span>
+                <span class="tl-item"><i class="tl-sw hind"></i>Historical backtrack (hindcast)</span>
+                <span class="tl-item"><i class="tl-sw fore"></i>Forecast trajectory</span>
+              </div>
+            </div>
+            <div id="slot-movement-map" class="map-slot movement-map-slot"></div>
+          </div>
+
+          <div class="movement-side">
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Environmental forcing</h2>
+              </div>
+              <div class="panel-body" id="metocean">
+                <p class="hint">Loaded from the cached metocean cube when drift runs.</p>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Drift reconstruction</h2>
+              </div>
+              <div class="panel-body" id="origin">
+                <p class="hint">The hindcast has not run.</p>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Hindcast uncertainty</h2>
+              </div>
+              <div class="panel-body" id="spreadchart">
+                <p class="hint">Ensemble spread against hours before the radar pass.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== 4. VESSEL INVESTIGATION -->
+      <section class="page-view" data-view="vessels" hidden>
+        <div class="disclaimer-bar">
+          <strong>Investigative relevance only:</strong> Attribution scores reflect spatial proximity, timing, vessel type, trajectory alignment, and reporting gaps. A higher score does not establish responsibility or legal proof of discharge.
+          <span class="ais-prov-badge" id="ais-prov-badge"></span>
+        </div>
+
+        <div class="vessels-map-panel panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Nearby AIS vessel tracks</h2>
+              <p class="panel-sub">Select a vessel below to focus its track. Dashed red segments mark non-reporting AIS gaps.</p>
+            </div>
+            <div class="vessel-search-wrap">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+              <input id="vsearch" type="search" placeholder="Filter by MMSI or vessel name" aria-label="Search vessels">
+            </div>
+          </div>
+          <div id="slot-vessels-map" class="map-slot vessels-map-slot"></div>
+        </div>
+
+        <div class="vessels-bottom-grid">
+          <section class="panel vessels-table-panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Candidate vessels</h2>
+              <span class="panel-meta" id="vessels-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table vessel-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Vessel / MMSI</th>
+                    <th>Type</th>
+                    <th class="num">Origin dist.</th>
+                    <th>Timing</th>
+                    <th class="num">Speed / hdg</th>
+                    <th class="score-col">Relevance</th>
+                  </tr>
+                </thead>
+                <tbody id="vessel-table-body">
+                  <tr><td colspan="7" class="td-empty">Run the analysis or select a saved run to inspect vessels.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Preserved hidden containers keeping existing DOM helpers compatible -->
+            <div id="suspects" class="sr-only" aria-hidden="true"></div>
+            <span id="susp-count" class="sr-only"></span>
+            <div id="vessel-list" class="sr-only" aria-hidden="true"></div>
+          </section>
+
+          <section class="panel vessel-detail-panel">
+            <div class="panel-head">
+              <h2 class="panel-title" id="vdetail-title">Vessel detail</h2>
+              <span class="panel-meta mono" id="vdetail-mmsi"></span>
+            </div>
+            <div class="panel-body" id="vdetail-body">
+              <p class="hint">Click a vessel row in the table to inspect its trajectory, speed, AIS gaps, and scoring factor breakdown.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ======================================================= 5. REPORTS -->
+      <section class="page-view" data-view="reports" hidden>
+        <div class="reports-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Active investigation report</h2>
+                <p class="panel-sub" id="rep-active-sub">Generated directly from the stored job document.</p>
+              </div>
+              <span class="status-pill" id="rep-active-status">-</span>
+            </div>
+            <div class="panel-body">
+              <div id="rep-active-meta" class="kv-grid">
+                <p class="hint">Select or run an analysis to generate its report.</p>
+              </div>
+              <div class="report-actions">
+                <button id="ex-note" class="btn-primary" type="button" disabled>Open HTML report</button>
+                <button id="ex-pdf" class="btn-secondary" type="button" disabled>Download PDF</button>
+                <button id="ex-geo" class="btn-secondary" type="button" disabled>Export GeoJSON</button>
+                <button id="ex-json" class="btn-secondary" type="button" disabled>Export Job JSON</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel report-preview-panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Report summary preview</h2>
+              <span class="panel-meta mono" id="rep-preview-id"></span>
+            </div>
+            <div class="panel-body">
+              <iframe id="rep-iframe" class="report-frame" title="Oil spill investigation report preview" hidden></iframe>
+              <p id="rep-preview-empty" class="hint">Load any run below to preview its Oil Spill Investigation Report.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Saved reports &amp; investigations</h2>
+              <p class="panel-sub">All persisted analysis runs available in local storage.</p>
+            </div>
+            <span class="panel-meta" id="rep-count"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Scene / investigation</th>
+                  <th>Job ID</th>
+                  <th>Created (UTC)</th>
+                  <th>Detector</th>
+                  <th class="num">Spill polygons</th>
+                  <th class="num">Vessels</th>
+                  <th>Status</th>
+                  <th class="act">Downloads</th>
+                </tr>
+              </thead>
+              <tbody id="rep-jobs-body">
+                <tr><td colspan="8" class="td-empty">Loading saved reports…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================================== Secondary Method & System Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="system-drawer" class="system-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawer-title">Method, Data &amp; System</h2>
+        <p class="panel-sub">Scoring methodology, scene provenance, pipeline timings, and offline runtime status.</p>
+      </div>
+      <button id="drawer-close" class="btn-secondary" type="button" aria-label="Close panel">Close</button>
+    </div>
+    <div class="drawer-body">
+      <section class="drawer-section">
+        <h3>Runtime status</h3>
+        <div id="sources" class="kv-list"></div>
+      </section>
+      <section class="drawer-section" id="drawer-notes-section" hidden>
+        <h3>Run notes &amp; limitations</h3>
+        <div id="drawer-notices" class="kv-list"></div>
+      </section>
+      <section class="drawer-section">
+        <h3>System configuration</h3>
+        <div id="sysinfo" class="kv-list"></div>
+      </section>
+      <section class="drawer-section">
+        <h3>Scene provenance</h3>
+        <div id="scene-info" class="scene-prov-box"></div>
+      </section>
+      <section class="drawer-section">
+        <h3>Scoring methodology</h3>
+        <div id="weights"></div>
+      </section>
+      <section class="drawer-section">
+        <h3>Pipeline execution trace <span class="panel-meta mono" id="trace-total"></span></h3>
+        <div id="trace"><p class="hint">Step timings appear here after a run.</p></div>
+      </section>
+    </div>
+  </aside>
+
+</div>
+
+<script src="/static/vendor/leaflet/leaflet.js"></script>
+<script src="/static/app.js?v=__V__"></script>
+</body>
+</html>
