@@ -1,142 +1,159 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580"
-     role="img" aria-label="Every network call happens in the preparation lane before the demo and writes into data slash. The judged demo lane reads only those files and never opens a socket.">
+     role="img" aria-label="Ocean Guard offline boundary: network access exists only in the preparation lane under scripts/, writing frozen files into data/ and models/. The runtime application under app/ reads only local files and never opens an outbound socket.">
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#8fa6bf"/>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#687380"/>
     </marker>
-    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#35d0ff"/>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1b6f78"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2a6e50"/>
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="1160" height="580" fill="#0c141f"/>
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1160" height="580" fill="#f6f5f2"/>
+  <rect x="0" y="0" width="1160" height="6" fill="#162a3e"/>
 
-  <text x="24" y="34" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="17" font-weight="700">TideTrace: the offline boundary</text>
-  <text x="24" y="56" fill="#8fa6bf" font-family="ui-monospace,Consolas,monospace" font-size="13">Network access exists only to the left of the wall. The judged demo reads files.</text>
+  <!-- Header -->
+  <text x="32" y="42" fill="#162a3e" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.01em">Ocean Guard — Offline Boundary Architecture</text>
+  <text x="32" y="64" fill="#525e6b" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="13">Network access exists only in the preparation lane. The runtime platform reads frozen local files exclusively.</text>
 
-  <!-- lane labels -->
-  <rect x="24" y="78" width="676" height="26" fill="#16273a" stroke="#1e2f45"/>
-  <text x="36" y="96" fill="#ffd60a" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">PREPARATION LANE  ·  online  ·  runs once, before judging</text>
+  <!-- Lane headers -->
+  <rect x="32" y="84" width="676" height="30" rx="3" fill="#f8f1e4" stroke="#e2cca3"/>
+  <text x="46" y="103" fill="#82530d" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.05em">PREPARATION LANE  ·  ONLINE (RUN ONCE)</text>
 
-  <rect x="756" y="78" width="380" height="26" fill="#06201a" stroke="#1e2f45"/>
-  <text x="768" y="96" fill="#2ee6a8" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">JUDGED DEMO  ·  airplane mode</text>
+  <rect x="756" y="84" width="372" height="30" rx="3" fill="#eaf3ee" stroke="#b9d6c6"/>
+  <text x="770" y="103" fill="#225b42" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.05em">RUNTIME PLATFORM  ·  OFFLINE (LOCAL FILES ONLY)</text>
 
-  <!-- A: remote sources -->
-  <text x="24" y="132" fill="#61798f" font-family="ui-monospace,Consolas,monospace" font-size="12">REMOTE SOURCES</text>
-  <g font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#d8e6f5">
-    <rect x="24" y="144" width="212" height="40" fill="#111c2a" stroke="#2c4a6b"/>
-    <text x="36" y="162">Planetary Computer</text><text x="36" y="177" fill="#8fa6bf" font-size="11">Sentinel-1 RTC, windowed read</text>
+  <!-- Column A: Remote sources -->
+  <text x="32" y="138" fill="#67727e" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">EXTERNAL DATA SOURCES</text>
+  <g font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+    <rect x="32" y="150" width="212" height="44" rx="3" fill="#ffffff" stroke="#d5d1c8"/>
+    <text x="44" y="169" fill="#1d242b" font-size="12.5" font-weight="600">Planetary Computer</text>
+    <text x="44" y="185" fill="#67727e" font-size="11">Sentinel-1 RTC &amp; Sentinel-2 L2A</text>
 
-    <rect x="24" y="192" width="212" height="40" fill="#111c2a" stroke="#2c4a6b"/>
-    <text x="36" y="210">Zenodo</text><text x="36" y="225" fill="#8fa6bf" font-size="11">SAR training set, 10 to 40 GB</text>
+    <rect x="32" y="202" width="212" height="44" rx="3" fill="#ffffff" stroke="#d5d1c8"/>
+    <text x="44" y="221" fill="#1d242b" font-size="12.5" font-weight="600">Zenodo SAR Corpus</text>
+    <text x="44" y="237" fill="#67727e" font-size="11">Oil-spill training tiles (CC BY 4.0)</text>
 
-    <rect x="24" y="240" width="212" height="40" fill="#111c2a" stroke="#2c4a6b"/>
-    <text x="36" y="258">Open-Meteo</text><text x="36" y="273" fill="#8fa6bf" font-size="11">ERA5 wind, marine currents</text>
+    <rect x="32" y="254" width="212" height="44" rx="3" fill="#ffffff" stroke="#d5d1c8"/>
+    <text x="44" y="273" fill="#1d242b" font-size="12.5" font-weight="600">Open-Meteo / CMEMS</text>
+    <text x="44" y="289" fill="#67727e" font-size="11">ERA5 10 m wind &amp; ocean currents</text>
 
-    <rect x="24" y="288" width="212" height="40" fill="#111c2a" stroke="#2c4a6b"/>
-    <text x="36" y="306">MarineCadastre</text><text x="36" y="321" fill="#8fa6bf" font-size="11">real AIS, 340 MB per day</text>
+    <rect x="32" y="306" width="212" height="44" rx="3" fill="#ffffff" stroke="#d5d1c8"/>
+    <text x="44" y="325" fill="#1d242b" font-size="12.5" font-weight="600">MarineCadastre NAIS</text>
+    <text x="44" y="341" fill="#67727e" font-size="11">Historical vessel AIS tracks</text>
 
-    <rect x="24" y="336" width="212" height="40" fill="#111c2a" stroke="#2c4a6b"/>
-    <text x="36" y="354">Natural Earth</text><text x="36" y="369" fill="#8fa6bf" font-size="11">coastline polygons</text>
+    <rect x="32" y="358" width="212" height="44" rx="3" fill="#ffffff" stroke="#d5d1c8"/>
+    <text x="44" y="377" fill="#1d242b" font-size="12.5" font-weight="600">Natural Earth &amp; Basemap</text>
+    <text x="44" y="393" fill="#67727e" font-size="11">Coastlines &amp; nautical map tiles</text>
 
-    <rect x="24" y="396" width="212" height="52" fill="#1d1608" stroke="#ffb020"/>
-    <text x="36" y="414" fill="#ffdba3">Hugging Face</text>
-    <text x="36" y="429" fill="#c9a86a" font-size="11">tiles dataset + checkpoints</text>
-    <text x="36" y="443" fill="#c9a86a" font-size="11">keeps the corpus off the laptop</text>
+    <rect x="32" y="410" width="212" height="48" rx="3" fill="#fefaf2" stroke="#dcb97c"/>
+    <text x="44" y="430" fill="#82530d" font-size="12.5" font-weight="600">Hugging Face / Kaggle</text>
+    <text x="44" y="446" fill="#7c633a" font-size="11">Training tiles &amp; model checkpoint</text>
   </g>
 
-  <!-- B: scripts -->
-  <text x="292" y="132" fill="#61798f" font-family="ui-monospace,Consolas,monospace" font-size="12">scripts/  ·  the only code that dials out</text>
-  <g font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#d8e6f5">
-    <rect x="292" y="144" width="200" height="304" fill="#111c2a" stroke="#2c4a6b"/>
-    <text x="304" y="166">fetch_sentinel1_scene.py</text>
-    <text x="304" y="188">download_zenodo_subset.py</text>
-    <text x="304" y="210">build_metocean_cache.py</text>
-    <text x="304" y="232">fetch_marinecadastre_ais.py</text>
-    <text x="304" y="254">build_synthetic_ais.py</text>
-    <text x="304" y="276">build_land_mask.py</text>
-    <text x="304" y="298">prepare_tiles.py</text>
-    <text x="304" y="320">hf_sync.py</text>
-    <text x="304" y="342">kaggle_push.py</text>
-    <text x="304" y="364">fetch_vendor.py</text>
-    <line x1="304" y1="380" x2="480" y2="380" stroke="#2c4a6b"/>
-    <text x="304" y="400" fill="#8fa6bf" font-size="11">bootstrap_demo.py runs the</text>
-    <text x="304" y="415" fill="#8fa6bf" font-size="11">whole lane in one command</text>
-    <text x="304" y="436" fill="#61798f" font-size="11">then prints a readiness table</text>
+  <!-- Column B: scripts/ -->
+  <text x="292" y="138" fill="#67727e" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">SCRIPTS/  ·  PREPARATION ONLY</text>
+  <rect x="292" y="150" width="206" height="308" rx="3" fill="#ffffff" stroke="#d5d1c8"/>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="11.5" fill="#1d242b">
+    <text x="306" y="174">fetch_sentinel1_scene.py</text>
+    <text x="306" y="196">fetch_sentinel2_chip.py</text>
+    <text x="306" y="218">build_metocean_cache.py</text>
+    <text x="306" y="240">fetch_marinecadastre_ais.py</text>
+    <text x="306" y="262">build_synthetic_ais.py</text>
+    <text x="306" y="284">fetch_basemap.py</text>
+    <text x="306" y="306">build_land_mask.py</text>
+    <text x="306" y="328">fetch_world_land.py</text>
+    <text x="306" y="350">prepare_tiles.py</text>
+    <text x="306" y="372">hf_sync.py / kaggle_push.py</text>
+  </g>
+  <line x1="306" y1="392" x2="484" y2="392" stroke="#e1ded7"/>
+  <text x="306" y="414" fill="#1b6f78" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600">bootstrap_demo.py</text>
+  <text x="306" y="432" fill="#67727e" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="11">Runs the preparation steps and</text>
+  <text x="306" y="446" fill="#67727e" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="11">caches local artefacts on disk.</text>
+
+  <!-- Column C: Local frozen store -->
+  <text x="546" y="138" fill="#67727e" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">LOCAL ARTEFACTS</text>
+  <g font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#162a3e">
+    <rect x="546" y="150" width="162" height="36" rx="3" fill="#e8f2f3" stroke="#9fc6cb"/>
+    <text x="558" y="172">data/sar/*.tif</text>
+
+    <rect x="546" y="194" width="162" height="36" rx="3" fill="#e8f2f3" stroke="#9fc6cb"/>
+    <text x="558" y="216">data/optical/</text>
+
+    <rect x="546" y="238" width="162" height="36" rx="3" fill="#e8f2f3" stroke="#9fc6cb"/>
+    <text x="558" y="260">data/metocean/</text>
+
+    <rect x="546" y="282" width="162" height="36" rx="3" fill="#e8f2f3" stroke="#9fc6cb"/>
+    <text x="558" y="304">data/ais/*.sqlite</text>
+
+    <rect x="546" y="326" width="162" height="36" rx="3" fill="#e8f2f3" stroke="#9fc6cb"/>
+    <text x="558" y="348">data/land/ + basemap</text>
+
+    <rect x="546" y="370" width="162" height="36" rx="3" fill="#e8f2f3" stroke="#9fc6cb"/>
+    <text x="558" y="392">models/*.pt</text>
+
+    <rect x="546" y="414" width="162" height="36" rx="3" fill="#e8f2f3" stroke="#9fc6cb"/>
+    <text x="558" y="436">static/vendor/</text>
   </g>
 
-  <!-- C: frozen files -->
-  <text x="548" y="132" fill="#61798f" font-family="ui-monospace,Consolas,monospace" font-size="12">FROZEN ON DISK</text>
-  <g font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#d8e6f5">
-    <rect x="548" y="144" width="152" height="34" fill="#0b1725" stroke="#35d0ff"/>
-    <text x="558" y="166">data/sar/</text>
-
-    <rect x="548" y="186" width="152" height="34" fill="#0b1725" stroke="#35d0ff"/>
-    <text x="558" y="208">data/metocean/</text>
-
-    <rect x="548" y="228" width="152" height="34" fill="#0b1725" stroke="#35d0ff"/>
-    <text x="558" y="250">data/ais/*.sqlite</text>
-
-    <rect x="548" y="270" width="152" height="34" fill="#0b1725" stroke="#35d0ff"/>
-    <text x="558" y="292">data/land/</text>
-
-    <rect x="548" y="312" width="152" height="34" fill="#0b1725" stroke="#35d0ff"/>
-    <text x="558" y="334">models/*.pt</text>
-
-    <rect x="548" y="354" width="152" height="34" fill="#0b1725" stroke="#35d0ff"/>
-    <text x="558" y="376">static/vendor/</text>
+  <!-- Arrows A -> B -->
+  <g stroke="#687380" stroke-width="1.35" fill="none" marker-end="url(#arr-slate)">
+    <line x1="244" y1="172" x2="286" y2="172"/>
+    <line x1="244" y1="224" x2="286" y2="224"/>
+    <line x1="244" y1="276" x2="286" y2="276"/>
+    <line x1="244" y1="328" x2="286" y2="328"/>
+    <line x1="244" y1="380" x2="286" y2="380"/>
+    <line x1="244" y1="434" x2="286" y2="434"/>
   </g>
 
-  <!-- arrows A -> B -->
-  <g stroke="#8fa6bf" stroke-width="1.4" fill="none" marker-end="url(#a)">
-    <line x1="240" y1="164" x2="286" y2="164"/>
-    <line x1="240" y1="212" x2="286" y2="212"/>
-    <line x1="240" y1="260" x2="286" y2="260"/>
-    <line x1="240" y1="308" x2="286" y2="308"/>
-    <line x1="240" y1="356" x2="286" y2="356"/>
+  <!-- Arrows B -> C -->
+  <g stroke="#1b6f78" stroke-width="1.6" fill="none" marker-end="url(#arr-teal)">
+    <line x1="498" y1="256" x2="540" y2="256"/>
+    <line x1="498" y1="344" x2="540" y2="344"/>
   </g>
-  <g stroke="#ffb020" stroke-width="1.4" fill="none" marker-end="url(#a)">
-    <line x1="240" y1="422" x2="286" y2="422"/>
-  </g>
+  <text x="519" y="248" text-anchor="middle" fill="#1b6f78" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600">writes</text>
 
-  <!-- arrows B -> C -->
-  <g stroke="#35d0ff" stroke-width="1.6" fill="none" marker-end="url(#aw)">
-    <line x1="496" y1="252" x2="542" y2="200"/>
-    <line x1="496" y1="268" x2="542" y2="290"/>
-  </g>
-  <text x="500" y="232" fill="#35d0ff" font-family="ui-monospace,Consolas,monospace" font-size="11">writes</text>
+  <!-- Offline wall -->
+  <line x1="732" y1="84" x2="732" y2="482" stroke="#2a6e50" stroke-width="2.2" stroke-dasharray="7,5"/>
+  <rect x="698" y="476" width="68" height="20" rx="10" fill="#eaf3ee" stroke="#2a6e50"/>
+  <text x="732" y="490" text-anchor="middle" fill="#225b42" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="700">AIR-GAPPED</text>
 
-  <!-- the wall -->
-  <line x1="728" y1="112" x2="728" y2="476" stroke="#2ee6a8" stroke-width="2.5" stroke-dasharray="9,6"/>
-  <text x="666" y="216" fill="#2ee6a8" font-family="ui-monospace,Consolas,monospace" font-size="11">reads</text>
-  <text x="736" y="132" fill="#2ee6a8" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">NO SOCKET</text>
-  <text x="736" y="148" fill="#2ee6a8" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">CROSSES HERE</text>
+  <!-- Arrow C -> D across the wall -->
+  <line x1="708" y1="296" x2="750" y2="296" stroke="#2a6e50" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="719" y="286" text-anchor="middle" fill="#2a6e50" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="600">reads</text>
 
-  <!-- D: runtime -->
-  <g font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#d8e6f5">
-    <rect x="756" y="186" width="380" height="76" fill="#111c2a" stroke="#2c4a6b"/>
-    <text x="770" y="208" fill="#ffffff" font-size="13" font-weight="700">app/  ·  FastAPI</text>
-    <text x="770" y="228" fill="#8fa6bf" font-size="11.5">reads the files above, computes everything else</text>
-    <text x="770" y="247" fill="#8fa6bf" font-size="11.5">detect, characterise, hindcast, forecast, join, score</text>
+  <!-- Column D: Runtime -->
+  <text x="756" y="138" fill="#67727e" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">SERVED APPLICATION</text>
 
-    <rect x="756" y="282" width="380" height="60" fill="#111c2a" stroke="#2c4a6b"/>
-    <text x="770" y="304" fill="#ffffff" font-size="13" font-weight="700">static/  ·  Leaflet console</text>
-    <text x="770" y="324" fill="#8fa6bf" font-size="11.5">map, layers, time slider, leaderboard, trace</text>
+  <rect x="756" y="150" width="372" height="92" rx="3" fill="#ffffff" stroke="#162a3e" stroke-width="1.4"/>
+  <rect x="756" y="150" width="6" height="92" rx="1" fill="#162a3e"/>
+  <text x="774" y="176" fill="#162a3e" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700">app/  ·  FastAPI Backend</text>
+  <text x="774" y="198" fill="#4a5562" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="12">Runs detection, geometry, drift hindcast/forecast,</text>
+  <text x="774" y="216" fill="#4a5562" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="12">AIS reconstruction, scoring, and report generation.</text>
+  <text x="774" y="233" fill="#1b6f78" font-family="ui-monospace, Consolas, monospace" font-size="10.5">Persists audit trail to data/jobs/&lt;job_id&gt;.json</text>
 
-    <rect x="756" y="362" width="380" height="88" fill="#06201a" stroke="#2ee6a8"/>
-    <text x="770" y="384" fill="#2ee6a8" font-size="12" font-weight="700">enforced, not promised</text>
-    <text x="770" y="404" fill="#a9f4dc" font-size="11.5">test_pipeline_offline blocks every socket and DNS</text>
-    <text x="770" y="421" fill="#a9f4dc" font-size="11.5">lookup, then drives POST /api/run to completion</text>
-    <text x="770" y="438" fill="#a9f4dc" font-size="11.5">test_offline_boundary bans network imports in app/</text>
-  </g>
+  <rect x="756" y="256" width="372" height="96" rx="3" fill="#ffffff" stroke="#9fc6cb" stroke-width="1.4"/>
+  <rect x="756" y="256" width="6" height="96" rx="1" fill="#1b6f78"/>
+  <text x="774" y="282" fill="#162a3e" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="700">app/static/  ·  Ocean Guard UI</text>
+  <text x="774" y="303" fill="#4a5562" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="12">Five-view Leaflet workspace with zero runtime CDN:</text>
+  <text x="774" y="323" fill="#1b6f78" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="600">Overview  ·  Satellite Analysis  ·  Spill Movement</text>
+  <text x="774" y="340" fill="#1b6f78" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="600">Vessel Investigation  ·  Reports  (+ Method &amp; Data)</text>
 
-  <!-- arrow C -> D across the wall -->
-  <g stroke="#2ee6a8" stroke-width="1.8" fill="none" marker-end="url(#a)">
-    <line x1="706" y1="224" x2="750" y2="224"/>
-  </g>
+  <rect x="756" y="366" width="372" height="92" rx="3" fill="#eaf3ee" stroke="#9ec4b0"/>
+  <text x="774" y="390" fill="#225b42" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700">Boundary enforced by automated tests</text>
+  <text x="774" y="411" fill="#2f5745" font-family="ui-monospace, Consolas, monospace" font-size="11">test_offline_boundary.py</text>
+  <text x="774" y="426" fill="#466b59" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="11">Bans network client imports on the request path.</text>
+  <text x="774" y="445" fill="#2f5745" font-family="ui-monospace, Consolas, monospace" font-size="11">test_pipeline_offline.py</text>
 
+  <!-- Vertical arrow backend <-> frontend -->
+  <line x1="942" y1="242" x2="942" y2="256" stroke="#1b6f78" stroke-width="1.5"/>
 
-  <text x="24" y="512" fill="#61798f" font-family="ui-monospace,Consolas,monospace" font-size="12">Once the preparation lane has run, unplug the network. Every number the console shows is computed from the frozen files.</text>
-  <text x="24" y="534" fill="#61798f" font-family="ui-monospace,Consolas,monospace" font-size="12">Hugging Face carries the training corpus and the checkpoints so the demo laptop only ever holds one file under 80 MB.</text>
-  <text x="24" y="556" fill="#61798f" font-family="ui-monospace,Consolas,monospace" font-size="12">SIH26143  ·  NTRO  ·  Space Technology</text>
+  <!-- Footer -->
+  <line x1="32" y1="518" x2="1128" y2="518" stroke="#e1ded7"/>
+  <text x="32" y="542" fill="#525e6b" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="12">Once data preparation completes, disconnect the network—every map layer, metric, trajectory, vessel score, and report runs locally.</text>
+  <text x="32" y="562" fill="#67727e" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="11">Ocean Guard  ·  Marine Oil-Spill Detection &amp; Investigation Platform</text>
 </svg>
